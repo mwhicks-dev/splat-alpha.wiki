@@ -20,13 +20,19 @@ F1.6 SPlat's client must implement collision detection. (NF3)
 
 ## Iteration 2: Time and Velocity
 
-F2.1 SPlat must implement a Timeline class which explicitly represents time. (NF4)
+F2.1 SPlat must implement a Timeline class which explicitly represents time. (NF4, NF14)
 
 F2.2 SPlat must implement client-side pausing and unpausing. (NF4, NF5)
 
 ## Iteration 3: Client-Server Features
 
-F3.1 SPlat must implement a client-server setup.
+F3.1 SPlat must implement a networked server. (NF6, NF11)
+
+F3.2 SPlat must implement reusable interfaces through which to communicate game objects. (NF11)
+
+F3.3 SPlat client must use a Timeline to distinguish between client-controlled and externally controlled model objects.
+
+F3.4 SPlat must implement client-side pausing/unpausing with respect to client-controlled model objects only.
 
 ## Iteration 4: Gameplay Object Extensions
 
@@ -40,13 +46,15 @@ F4.4 SPlat must implement side-scrolling centered around a particular character.
 
 ## Iteration 5: Event Processing
 
-F5.1 SPlat must implement classes to handle mechanisms to...
-* ...identify specific events (representation)
-* ...determine which engine systems or game objects handle represented events (registration)
-* ...receive events after they have occurred (raising)
-* ...dispatch events to their registered receivers (handling)
+FR5.1 SPlat must implement an Event class which is able to both nominally and ordinally identify gameplay events.
 
-likely in the form of Event and EventManager classes.
+FR5.2 SPlat must natively include events for character collision, character death, character spawn, and (some) keyboard interrupts.
+
+FR5.3 SPlat must implement a system which determines what SPlat engine components handle (are registered to) Events.
+
+FR5.4 SPlat must implement a system to transform keyboard and server interrupts into a form that the relevant engine components can understand.
+
+FR5.5 SPlat must implement a mechanism through which transformed Events may be handed off to their registered engine components.
 
 ## Iteration 6: Scripting
 
@@ -82,11 +90,13 @@ NF10 SPlat's client must keep of a single client-side Character object that is c
 
 NF11 SPlat's server must ensure that the movement of any client-side objects is reflected in all connected clients.
 
-NF12 SPlat must implement character collision/death/spawn and user input must be implemented using its event handlers
+NF12 Event handling must be extensible to a networked client-server environment.
 
-NF13 Event handling must be extensible to a networked client-server environment.
+NF13 SPlat's game objects and events must be serializable in some way.
 
-NF14 SPlat's game objects and events must be serializable in some way.
+NF14 SPlat's game objects must only move using a velocity.
+
+NF15 SPlat's event management protocol should dispatch events with higher priority first.
 
 ## Constraints
 
