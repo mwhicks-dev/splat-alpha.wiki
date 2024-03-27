@@ -6,21 +6,23 @@ This project began as my term assignment for CSC 481. On this page, I enumerate 
 
 ## Iteration 1: Main Gameplay Loop
 
-F1.1 SPlat must implement a visible Character type Asset.
+F1.1 SPlat must implement a visible Character type Asset. (NF1, NF8, NF10)
 
-F1.2 SPlat must implement a visible StaticPlatform type Asset.
+F1.2 SPlat must implement a visible StaticPlatform type Asset. (NF1, NF8)
 
-F1.3 SPlat must implement a visible MovingPlatform type Asset.
+F1.3 SPlat must implement a visible MovingPlatform type Asset. (NF1, NF2, NF8)
 
-F1.4 SPlat's client must display as an SFML window.
+F1.4 SPlat's client must display as an SFML window. (NF3)
 
-F1.5 SPlat's client must respond to keyboard interrupts to move a designated Character.
+F1.5 SPlat's client must respond to keyboard interrupts to move a designated Character. (NF3)
+
+F1.6 SPlat's client must implement collision detection. (NF3)
 
 ## Iteration 2: Time and Velocity
 
-F2.1 SPlat must implement a Timeline class which explicitly represents time.
+F2.1 SPlat must implement a Timeline class which explicitly represents time. (NF4)
 
-F2.2 SPlat must implement client-side pausing and unpausing.
+F2.2 SPlat must implement client-side pausing and unpausing. (NF4, NF5)
 
 ## Iteration 3: Client-Server Features
 
@@ -28,13 +30,13 @@ F3.1 SPlat must implement a client-server setup.
 
 ## Iteration 4: Gameplay Object Extensions
 
-F4.1 SPlat must implement an invisible SpawnPoint type Asset.
+F4.1 SPlat must implement an invisible SpawnPoint type Asset. (NF1, NF8)
 
-F4.2 SPlat must implement an invisible DeathZone type Asset which teleports a Character to a SpawnPoint upon collision.
+F4.2 SPlat must implement an invisible DeathZone type Asset which teleports a Character to a SpawnPoint upon collision. (NF1, NF8)
 
-F4.3 SPlat must implement an invisible SideBoundary type Asset.
+F4.3 SPlat must implement an invisible SideBoundary type Asset. (NF1, NF8, NF9)
 
-F4.4 SPlat must implement side-scrolling centered around a particular character.
+F4.4 SPlat must implement side-scrolling centered around a particular character. (NF9)
 
 ## Iteration 5: Event Processing
 
