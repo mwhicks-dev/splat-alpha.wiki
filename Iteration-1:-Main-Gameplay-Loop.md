@@ -45,3 +45,7 @@ For now, we will implement two gameplay loops: One to control the sf::RenderWind
 The game object model will contain an unordered map of long IDs to Asset references, each of which will be freed when the window is closed for any reason. When reading these Assets, however, their reference will not be returned; instead, a copy of their state will be returned, and updates must be made using static GOM methods. This strictly enforces the use of this interface to make changes to Assets, which reinforces synchronization and our layered model.
 
 To best write an extensible way to handle keyboard inputs, we will do some very limited Iteration 5 things -- namely, writing events for keyboard interrupts -- these will be translated to some other generic movement command that will then be caught and processed by the controller loop. Really, the controller loop will continually just process events until there are no more events to process, and that is its whole job. I will code some switch function that recursively processes events until it is done.
+
+# Design
+
+![iteration 1 initial uml](https://github.com/mwhicks-dev/SPlat/blob/main/uml/splat_i1_initial.png?raw=true)
