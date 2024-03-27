@@ -10,7 +10,7 @@ F1.1 SPlat must implement a visible Character type Asset. (NF1, NF8, NF10)
 
 F1.2 SPlat must implement a visible StaticPlatform type Asset. (NF1, NF8)
 
-F1.3 SPlat must implement a visible MovingPlatform type Asset. (NF1, NF2, NF8)
+F1.3 SPlat must implement a visible MovingPlatform type Asset, which moves without user input. (NF1, NF2, NF8)
 
 F1.4 SPlat's client must display as an SFML window. (NF3)
 
