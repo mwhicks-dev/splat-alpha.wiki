@@ -4,74 +4,94 @@ This project began as my term assignment for CSC 481. On this page, I enumerate 
 
 ## Functional Requirements
 
-F. SPlat must implement a Timeline class which explicitly represents time.
+## Iteration 1: Main Gameplay Loop
 
-F. SPlat must implement client-side pausing and unpausing.
+F1.1 SPlat must implement a visible Character type Asset.
 
-F. SPlat must implement a client-server setup.
+F1.2 SPlat must implement a visible StaticPlatform type Asset.
 
-F. SPlat's client must display as an SFML window.
+F1.3 SPlat must implement a visible MovingPlatform type Asset.
 
-F. SPlat must implement a visible Character type Asset.
+F1.4 SPlat's client must display as an SFML window.
 
-F. SPlat must implement a visible StaticPlatform type Asset.
+F1.5 SPlat's client must respond to keyboard interrupts to move a designated Character.
 
-F. SPlat must implement a visible MovingPlatform type Asset.
+## Iteration 2: Time and Velocity
 
-F. SPlat must implement an invisible SpawnPoint type Asset.
+F2.1 SPlat must implement a Timeline class which explicitly represents time.
 
-F. SPlat must implement an invisible DeathZone type Asset which teleports a Character to a SpawnPoint upon collision.
+F2.2 SPlat must implement client-side pausing and unpausing.
 
-F. SPlat must implement an invisible SideBoundary type Asset.
+## Iteration 3: Client-Server Features
 
-F. SPlat must implement side-scrolling centered around a particular character.
+F3.1 SPlat must implement a client-server setup.
 
-F. SPlat must implement its own Event and EventManager to handle gameplay events.
+## Iteration 4: Gameplay Object Extensions
 
-F. SPlat must implement a ScriptManager with the ability to handle/raise events and modify game objects using scripts.
+F4.1 SPlat must implement an invisible SpawnPoint type Asset.
 
-F. SPlat's ScriptManager must support handling of chord inputs (two or more key presses raising an event different than its component presses).
+F4.2 SPlat must implement an invisible DeathZone type Asset which teleports a Character to a SpawnPoint upon collision.
 
-## Nonfunctional Requirements
+F4.3 SPlat must implement an invisible SideBoundary type Asset.
 
-NF. SPlat's game model objects must inherit from a base class, which must either be or inherit one of sf::RectangleShape or sf::CircleShape.
+F4.4 SPlat must implement side-scrolling centered around a particular character.
 
-NF. SPlat must be multi-threaded, with at least two threads handling regular update tasks.
+## Iteration 5: Event Processing
 
-NF. SPlat's Timeline class must be flexible enough to represent both real and local time.
-
-NF. SPlat's Timeline class must be used to update Asset position based on a velocity vector.
-
-NF. SPlat's server implementation must be able to handle at least 3 simultaneous clients.
-
-NF. SPlat's client-side pausing/unpausing must be implemented using a Timeline.
-
-NF. SPlat's Assets must be managed by a runtime game object model.
-
-NF. SPlat must use SideBoundary Assets to implement side-scrolling.
-
-NF. SPlat's client must keep of a single client-side Character object that is controlled through its HID.
-
-NF. SPlat's server must ensure that the movement of any client-side objects is reflected in all connected clients.
-
-NF. SPlat must implement classes to handle mechanisms to...
+F5.1 SPlat must implement classes to handle mechanisms to...
 * ...identify specific events (representation)
 * ...determine which engine systems or game objects handle represented events (registration)
 * ...receive events after they have occurred (raising)
 * ...dispatch events to their registered receivers (handling)
 
-NF. SPlat must implement character collision/death/spawn and user input must be implemented using its event handlers
+likely in the form of Event and EventManager classes.
 
-NF. Event handling must be extensible to a networked client-server environment.
+## Iteration 6: Scripting
 
-NF. SPlat's game objects and events must be serializable in some way.
+F6.1 SPlat must implement a ScriptManager with the ability to handle/raise events and modify game objects using scripts.
+
+F6.2 SPlat's ScriptManager must support handling of chord inputs (two or more key presses raising an event different than its component presses).
+
+## Stretch Goals
+
+Stuff from 581-only components
+
+## Nonfunctional Requirements
+
+NF1 SPlat's game model objects must inherit from a base class, which must either be or inherit one of sf::RectangleShape or sf::CircleShape.
+
+NF2 MovingPlatforms should be provided with an algorithm which predicts its movement.
+
+NF3 SPlat must be multi-threaded, with at least two threads handling regular update tasks.
+
+NF4 SPlat's Timeline class must be flexible enough to represent both real and local time.
+
+NF5 SPlat's Timeline class must be used to update Asset position based on a velocity vector.
+
+NF6 SPlat's server implementation must be able to handle at least 3 simultaneous clients.
+
+NF7 SPlat's client-side pausing/unpausing must be implemented using a Timeline.
+
+NF8 SPlat's Assets must be managed by a runtime game object model.
+
+NF9 SPlat must use SideBoundary Assets to implement side-scrolling.
+
+NF10 SPlat's client must keep of a single client-side Character object that is controlled through its HID.
+
+NF11 SPlat's server must ensure that the movement of any client-side objects is reflected in all connected clients.
+
+NF12 SPlat must implement character collision/death/spawn and user input must be implemented using its event handlers
+
+NF13 Event handling must be extensible to a networked client-server environment.
+
+NF14 SPlat's game objects and events must be serializable in some way.
 
 ## Constraints
 
-C. SPlat is to be implemented as a C++ program.
+C1 SPlat is to be implemented as a C++ program.
 
-C. SPlat's core functionality is to be implemented via the SFML multimedia library.
+C2 SPlat's core functionality is to be implemented via the SFML multimedia library.
 
-C. SPlat's networking functionality is to be implemented via the ZMQ networking library.
+C3 SPlat's networking functionality is to be implemented via the ZMQ networking library.
 
-C. SPlat's script management is to be implemented via the V8 library.
+C4 SPlat's script management is to be implemented via the V8 library.
