@@ -46,25 +46,41 @@ F4.4 SPlat must implement side-scrolling centered around a particular character.
 
 ## Iteration 5: Event Processing
 
-FR5.1 SPlat must implement an Event class which is able to both nominally and ordinally identify gameplay events.
+FR5.1 SPlat must implement an Event class which is able to both nominally and ordinally identify gameplay events. (NF12, NF13)
 
-FR5.2 SPlat must natively include events for character collision, character death, character spawn, and (some) keyboard interrupts.
+FR5.2 SPlat must natively include events for Asset collision, Character death, Character spawn, and (some) keyboard interrupts.
 
 FR5.3 SPlat must implement a system which determines what SPlat engine components handle (are registered to) Events.
 
 FR5.4 SPlat must implement a system to transform keyboard and server interrupts into a form that the relevant engine components can understand.
 
-FR5.5 SPlat must implement a mechanism through which transformed Events may be handed off to their registered engine components.
+FR5.5 SPlat must implement a mechanism through which transformed Events may be dispatched to their registered engine components. (NF15)
 
 ## Iteration 6: Scripting
 
-F6.1 SPlat must implement a ScriptManager with the ability to handle/raise events and modify game objects using scripts.
+F6.1 SPlat must implement a ScriptManager with the ability to process JavaScript scripts.
 
-F6.2 SPlat's ScriptManager must support handling of chord inputs (two or more key presses raising an event different than its component presses).
+F6.2 SPlat's ScriptManager must be capable of modifying Assets during regular update cycles using scripts.
 
-## Stretch Goals
+F6.3 SPlat's ScriptManager must be capable of raising Events using scripts.
 
-Stuff from 581-only components
+F6.4 SPlat's ScriptManager must be capable of handling Events using scripts.
+
+F6.5 SPlat's ScriptManager must be able to handle compound Events -- in particular, either chords or sequences of keyboard interrupt events -- to raise events different than those raised by its constituent interrupts.
+
+## Iteration 7: Extensions
+
+F7.1 SPlat's server must support an arbitrary number of clients.
+
+F7.2 SPlat's server must allow clients to set the speed of their own gameplay loop. (NF16)
+
+F7.3 SPlat must implement at least two different strategies to communicate information between the client and the server.
+
+F7.4 SPlat must implement timers which record and report real time spent waiting on synchronized components.
+
+F7.5 SPlat must implement an event which starts and stops recordings for a replay. (NF17)
+
+F7.6 SPlat must implement an event which begins the most recently stopped recording. (NF17, NF18, NF19, NF20)
 
 ## Nonfunctional Requirements
 
@@ -97,6 +113,16 @@ NF13 SPlat's game objects and events must be serializable in some way.
 NF14 SPlat's game objects must only move using a velocity.
 
 NF15 SPlat's event management protocol should dispatch events with higher priority first.
+
+NF16 SPlat's client must use its Timeline to determine how often to send 0MQ messages.
+
+NF17 SPlat's client must leverage events and timelines to implement its replay system.
+
+NF18 SPlat's replay system need only store a single replay at a time.
+
+NF19 SPlat's replay system should be completely client-side, and as such should not impact server or cousin clients' gameplay loops.
+
+NF20 SPlat's replays should perform a client-side pause while the replay plays. If the client was not paused beforehand, then it should too be unpaused once the replay finishes.
 
 ## Constraints
 
