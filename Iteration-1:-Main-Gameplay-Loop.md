@@ -46,6 +46,20 @@ The game object model will contain an unordered map of long IDs to Asset referen
 
 To best write an extensible way to handle keyboard inputs, we will do some very limited Iteration 5 things -- namely, writing events for keyboard interrupts -- these will be translated to some other generic movement command that will then be caught and processed by the controller loop. Really, the controller loop will continually just process events until there are no more events to process, and that is its whole job. I will code some switch function that recursively processes events until it is done.
 
+_Update: 4/8_
+
+Some changes have been made to the previous design to ensure that assets and events are serializable; this mostly boils down to reducing runtime the need for runtime polymorphism and pointers.
+
+For SPlat::Assets, all that has changed for now is that Asset::standing_on is of type sizet instead of SPlat::Asset*. This ensures that it is easy to serialize; since all Assets must have an ID anyways, we will say that it has a default standing_on value of its own ID, which indicates that it is standing on nothing.
+
+It is part of our [non-functional requirements](https://github.com/mwhicks-dev/SPlat/wiki/Requirements#nonfunctional-requirements) that our game model objects must inherit from an Asset base class, so I will keep the `Asset::get_priority` function, but too add a unique (constant) string identifier so that the concrete types are transportable. This must be carefully tested to ensure that concrete types are serialized and deserialized appropriately, ideally without additional user input. Perhaps some substring matching shenanigans can be done to get around this.
+
+Events now contain only a string type and string arguments. The Event class will exist within its own header file, and any specific event will be written in its own, separate header file. Really, this provides a way for which specific event types "implement" an event; if an event is passed that does not have a handler, or does not have correctly passed arguments, an error will be raised. This is like trying to instantiate a type that does not exist.
+
+The args string will be a `cereal`-encoded JSON string, generated from a `struct` found in the respective header definition. Through this we find a mechanism to implement runtime polymorphism without inheritance; the header files must include a handler function which, given a type string, will deserialize the args string as appropriate and handle whatever needs to be done. Of course, common events will be included here in the core library.
+
+The Serialization header file contains external serialization functions on all relevant classes; namely, we must write our own serialization for sf::Vector2f, if not sf::Vector2<T>, followed by SPlat::Asset and SPlat::Event types, and finally each individual event's struct arguments.
+
 # Design
 
-![iteration 1 initial uml](https://github.com/mwhicks-dev/SPlat/blob/main/uml/splat_i1_initial.png?raw=true)
+![iteration 1 uml](https://github.com/mwhicks-dev/SPlat/blob/main/uml/splat_i1_initial.png?raw=true)
