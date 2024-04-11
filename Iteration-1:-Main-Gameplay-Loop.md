@@ -60,6 +60,14 @@ The args string will be a `cereal`-encoded JSON string, generated from a `struct
 
 The Serialization header file contains external serialization functions on all relevant classes; namely, we must write our own serialization for sf::Vector2f, if not sf::Vector2<T>, followed by SPlat::Asset and SPlat::Event types, and finally each individual event's struct arguments.
 
+_Update: 4/11_
+
+On top of the events sourcing framework, I am also going to add a `SPlat::Listener` class. There will be two Singleton classes -- `SPlat::ForegroundListener` and `SPlat::BackgroundListener` -- each of which will contain a queue of `SPlat::Event`s to be dispatched in every relevant caller loop.
+
+The `SPlat::ForegroundListener` will be told to dispatch once every `SPlat::Client` loop, at which point all enqueued events will then be processed in a thread. The `SPlat::BackgroundListener` will be dispatched independently by the `SPlat::Controller` loops. This allows some leniency of event processing -- if too many events are queued to be handled in a timely manner, then multiple `SPlat::Listener` threads can work on them together.
+
+`SPlat::Event`s will now be "raised" on construction; each `SPlat::Event` must pass itself to the appropriate `SPlat::Listener` upon its construction. This will be changed before networked features are added, though external events _should_ all be passed as background events anyways, so it may not need to be.
+
 # Design
 
 ![iteration 1 uml](https://github.com/mwhicks-dev/SPlat/blob/main/uml/splat_i1_initial.png?raw=true)
