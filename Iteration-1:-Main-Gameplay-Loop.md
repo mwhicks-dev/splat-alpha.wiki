@@ -68,6 +68,16 @@ The `SPlat::ForegroundListener` will be told to dispatch once every `SPlat::Clie
 
 `SPlat::Event`s will now be "raised" on construction; each `SPlat::Event` must pass itself to the appropriate `SPlat::Listener` upon its construction. This will be changed before networked features are added, though external events _should_ all be passed as background events anyways, so it may not need to be.
 
+_Update 4/19_
+
+Small, quality-of-life changes for Events hierarchy. Namely more consistent setups and organized workflows. This should streamline future events' creation and give me a more solid base from which to work, which is nice.
+
+`SPlat::Listener` is now in the main `SPlat` namespace as it exists independently of its events. `SPlat::Events::Event` now made abstract with `raise(void): void` being pure virtual. Instead, the `raise` behavior is now implemented by two `SPlat::Events::ForegroundEvent` and `SPlat::Events::BackgroundEvent` interfaces, each of which point to the `SPlat::ForegroundListener` and `SPlat::BackgroundListener` respectively.
+
+While I would like to have concrete event types declare their handler, this does not work well with networked compatibility; each running program must know what to do with event types at the very beginning of runtime, as it is not guaranteed that a concrete event type will be ran in that program before it is received externally.
+
+Externally received events will be processed as background events. There are no external events that should be foreground events anyways. Later, the `SPlat::Events::BackgroundEvent` will pass themselves to an outgoing network interface when raised.
+
 # Design
 
 ![iteration 1 uml](https://github.com/mwhicks-dev/SPlat/blob/main/uml/splat_i1_initial.png?raw=true)
