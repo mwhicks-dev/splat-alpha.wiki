@@ -80,4 +80,4 @@ Externally received events will be processed as background events. There are no 
 
 # Design
 
-![iteration 1 uml](https://github.com/mwhicks-dev/SPlat/blob/main/uml/splat_i1_initial.png?raw=true)
+![iteration 1 uml](https://github.com/mwhicks-dev/SPlat/blob/main/uml/splat_i1.png?raw=true)
