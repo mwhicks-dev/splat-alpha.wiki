@@ -81,3 +81,5 @@ Externally received events will be processed as background events. There are no 
 # Design
 
 ![iteration 1 uml](https://github.com/mwhicks-dev/SPlat/blob/main/uml/splat_i1.png?raw=true)
+
+Note: All of the specific Event types implement the Event interface, and `Event::raise(void): void` will pass a Command to a singleton Listener to be processed using a short-term event sourcing strategy.
