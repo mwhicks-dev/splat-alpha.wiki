@@ -36,4 +36,4 @@ Our core display loop will also use a Timeline. Namely, we will interrupt the co
 
 # Design
 
-IP
+![iteration 2 UML](https://github.com/mwhicks-dev/SPlat/blob/main/uml/splat_i2.png?raw=true)
