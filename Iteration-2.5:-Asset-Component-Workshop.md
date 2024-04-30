@@ -41,3 +41,5 @@ Even this early, `SPlat::Asset` is a little bit messy. My `SPlat::AssetFactory<T
 This contains a high-level redesign of my redesign for `SPlat::Model::Asset` and its constituents.
 
 ![asset redesign high-level UML](https://github.com/mwhicks-dev/SPlat/blob/main/uml/splat_asset_redesign.png?raw=true)
+
+UML is TBD as there are a lot of classes now and I have deadlines to meet
